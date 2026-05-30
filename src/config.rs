@@ -1,4 +1,4 @@
-//! Global user configuration stored in `~/.config/copycat/`.
+//! Global user configuration stored in `~/.config/fastcopy/`.
 //!
 //! The global ignore file uses the same line-based syntax as `.copyignore` so
 //! users don't have to learn a new format.
@@ -7,15 +7,15 @@ use std::fs;
 use std::io;
 use std::path::PathBuf;
 
-const APP_DIR: &str = "copycat";
+const APP_DIR: &str = "fastcopy";
 const GLOBAL_IGNORE_FILE: &str = "ignore";
 
 const GLOBAL_IGNORE_HEADER: &str = "\
-# Global ignore patterns applied to every copycat workspace.
+# Global ignore patterns applied to every fastcopy workspace.
 # Same syntax as .copyignore — one pattern per line, # for comments.
 ";
 
-/// Return `~/.config/copycat/` (or platform equivalent), creating it if needed.
+/// Return `~/.config/fastcopy/` (or platform equivalent), creating it if needed.
 pub fn config_dir() -> Option<PathBuf> {
     let base = dirs::config_dir()?;
     let dir = base.join(APP_DIR);

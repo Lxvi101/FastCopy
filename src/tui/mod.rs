@@ -1,4 +1,4 @@
-//! Interactive TUI for copycat — opens when no subcommand is given.
+//! Interactive TUI for fastcopy — opens when no subcommand is given.
 
 mod event;
 pub mod file_browser;
@@ -140,7 +140,7 @@ impl App {
             show_token_count,
             home_tokens: None,
 
-            file_path_input: String::from("copycat-output.md"),
+            file_path_input: String::from("fastcopy-output.md"),
             tree_lines: Vec::new(),
             tree_scroll: 0,
 
@@ -404,7 +404,7 @@ impl App {
 pub fn run_tui() -> Result<(), Error> {
     // If not a real terminal, fall back to help text.
     if !io::stdout().is_terminal() {
-        let _ = clap::Command::new("copycat")
+        let _ = clap::Command::new("fastcopy")
             .about("Concatenate and format source files for LLM context. Run without arguments for interactive mode.")
             .print_help();
         return Ok(());

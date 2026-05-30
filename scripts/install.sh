@@ -2,7 +2,7 @@
 
 set -eu
 
-BIN_NAME="copycat"
+BIN_NAME="fastcopy"
 SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 PROJECT_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 BUILT_BIN="$PROJECT_ROOT/target/release/$BIN_NAME"
@@ -92,7 +92,7 @@ ensure_path() {
   fi
 
   {
-    printf '\n# Added by copycat installer\n'
+    printf '\n# Added by fastcopy installer\n'
     printf '%s\n' "$line"
   } >>"$rc_file"
 

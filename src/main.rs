@@ -1,4 +1,4 @@
-//! copycat — concatenate and format source files for LLM context.
+//! fastcopy — concatenate and format source files for LLM context.
 
 mod binary;
 mod clipboard;
@@ -26,7 +26,7 @@ use error::Error;
 
 #[derive(Parser)]
 #[command(
-    name = "copycat",
+    name = "fastcopy",
     version,
     about = "Concatenate and format source files for LLM context."
 )]
@@ -243,11 +243,11 @@ fn format_count(value: usize) -> String {
 }
 
 fn msg(text: &str) {
-    eprintln!("copycat: {text}");
+    eprintln!("fastcopy: {text}");
 }
 
 fn msg_err(text: &str) {
-    eprintln!("copycat: error: {text}");
+    eprintln!("fastcopy: error: {text}");
 }
 
 // ── Entry point ──────────────────────────────────────────────────────────────

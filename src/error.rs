@@ -1,7 +1,7 @@
 use std::fmt;
 use std::io;
 
-/// Unified error type for all copycat operations.
+/// Unified error type for all fastcopy operations.
 #[derive(Debug)]
 pub enum Error {
     Io(io::Error),

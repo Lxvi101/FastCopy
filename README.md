@@ -1,8 +1,8 @@
-# copycat
+# fastcopy
 
 **Concatenate your source files into one clean, formatted blob you can hand to an LLM as context.**
 
-`copycat` walks your project, respects an ignore file you control, and emits a single Markdown document — each file in a fenced code block, optionally prefixed with a file tree — plus an estimated token count. Copy it to your clipboard, pipe it to a file, or browse and cherry-pick exactly what to include from an interactive TUI.
+`fastcopy` walks your project, respects an ignore file you control, and emits a single Markdown document — each file in a fenced code block, optionally prefixed with a file tree — plus an estimated token count. Copy it to your clipboard, pipe it to a file, or browse and cherry-pick exactly what to include from an interactive TUI.
 
 > ⚠️ Replace `your-username` below with your GitHub handle once you push the repo.
 
@@ -14,7 +14,7 @@
 
 When you drop a coding agent into a repo cold, it spends its first chunk of work *spelunking* — spawning sub-agents, grepping, opening files one at a time, reconstructing a mental model of your project before it can do anything useful. That's slow, it burns tokens, and it's non-deterministic: the agent might miss the file that actually mattered.
 
-`copycat` flips that around. You assemble the relevant slice of your codebase **once**, in a format models read well, and paste it straight in:
+`fastcopy` flips that around. You assemble the relevant slice of your codebase **once**, in a format models read well, and paste it straight in:
 
 - **Faster.** No round-trips. The context is already there — the agent starts on the actual task, not on discovery.
 - **Cheaper & more predictable.** You're not paying for an agent to repeatedly call tools and re-read the tree every session.
@@ -42,18 +42,18 @@ Requires a [Rust toolchain](https://rustup.rs/) (`cargo`).
 ### From source (recommended)
 
 ```sh
-git clone https://github.com/your-username/copycat.git
-cd copycat
+git clone https://github.com/your-username/fastcopy.git
+cd fastcopy
 ./scripts/install.sh
 ```
 
-The installer builds in release mode, drops the `copycat` binary in `~/.local/bin` (or alongside an existing `copycat` on your `PATH`), and adds that directory to your shell `rc` if needed.
+The installer builds in release mode, drops the `fastcopy` binary in `~/.local/bin` (or alongside an existing `fastcopy` on your `PATH`), and adds that directory to your shell `rc` if needed.
 
 ### Manual build
 
 ```sh
 cargo build --release
-# binary at ./target/release/copycat
+# binary at ./target/release/fastcopy
 ```
 
 ---
@@ -65,7 +65,7 @@ cargo build --release
 Run with no arguments to launch the TUI:
 
 ```sh
-copycat
+fastcopy
 ```
 
 From the home screen you can copy the whole workspace, save it to a file, **browse & select files** by hand, view the file tree, edit ignore patterns, or (re)initialize `.copyignore`. Press `t` to toggle the live token estimate.
@@ -74,19 +74,19 @@ From the home screen you can copy the whole workspace, save it to a file, **brow
 
 ```sh
 # Copy the whole project (respecting .copyignore) to the clipboard
-copycat workspace -c
+fastcopy workspace -c
 
 # Same, but write to a file
-copycat workspace -o context.md
+fastcopy workspace -o context.md
 
 # Format specific files or directories
-copycat files src/ README.md -c
+fastcopy files src/ README.md -c
 
 # Print just the file/folder tree
-copycat tree
+fastcopy tree
 
 # Create a default .copyignore in the current directory
-copycat init
+fastcopy init
 ```
 
 **Subcommands**
@@ -112,7 +112,7 @@ copycat init
 
 ### `.copyignore`
 
-Each project gets a `.copyignore` (created on first use, or via `copycat init`). It uses **the same syntax as `.gitignore`**, and `copycat init` seeds it with sensible defaults — VCS dirs, build output, `node_modules`, lock files, env files, binaries — and appends your existing `.gitignore` entries.
+Each project gets a `.copyignore` (created on first use, or via `fastcopy init`). It uses **the same syntax as `.gitignore`**, and `fastcopy init` seeds it with sensible defaults — VCS dirs, build output, `node_modules`, lock files, env files, binaries — and appends your existing `.gitignore` entries.
 
 ```gitignore
 # Special flags (prefix with @):
@@ -130,7 +130,7 @@ secrets/
 
 ### Global ignores
 
-Patterns in `~/.config/copycat/ignore` (manage them under **Edit ignore patterns** in the TUI) apply to *every* project — handy for things you never want to share anywhere.
+Patterns in `~/.config/fastcopy/ignore` (manage them under **Edit ignore patterns** in the TUI) apply to *every* project — handy for things you never want to share anywhere.
 
 ### The file browser
 
@@ -140,7 +140,7 @@ For one-off selections, open **Browse & select files** in the TUI. Toggle indivi
 
 ## Configuration
 
-`copycat` stores user settings under your platform config dir (e.g. `~/.config/copycat/`):
+`fastcopy` stores user settings under your platform config dir (e.g. `~/.config/fastcopy/`):
 
 - `ignore` — global ignore patterns.
 - `settings` — preferences such as whether token estimates are shown (`show_tokens=…`).

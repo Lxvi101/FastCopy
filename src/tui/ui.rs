@@ -29,7 +29,7 @@ pub fn draw(f: &mut Frame, app: &mut App) {
         .border_style(Style::default().fg(ACCENT_DIM))
         .title(
             Line::from(vec![
-                Span::styled(" copycat ", Style::default().fg(ACCENT).bold()),
+                Span::styled(" fastcopy ", Style::default().fg(ACCENT).bold()),
                 Span::styled(
                     match app.screen {
                         Screen::Home => "",
@@ -72,7 +72,7 @@ fn draw_home(f: &mut Frame, app: &App, area: Rect) {
     let dir_display = app.working_dir.display().to_string();
     let header = Paragraph::new(vec![
         Line::from(vec![
-            Span::styled("  copycat", Style::default().fg(ACCENT).bold()),
+            Span::styled("  fastcopy", Style::default().fg(ACCENT).bold()),
             Span::styled(
                 concat!("  v", env!("CARGO_PKG_VERSION")),
                 Style::default().fg(HINT_FG),
@@ -374,8 +374,8 @@ fn draw_global_panel(f: &mut Frame, app: &App, area: Rect) {
     };
 
     let config_path = dirs::config_dir()
-        .map(|d| d.join("copycat/ignore").display().to_string())
-        .unwrap_or_else(|| "~/.config/copycat/ignore".into());
+        .map(|d| d.join("fastcopy/ignore").display().to_string())
+        .unwrap_or_else(|| "~/.config/fastcopy/ignore".into());
 
     let block = Block::default()
         .borders(Borders::ALL)

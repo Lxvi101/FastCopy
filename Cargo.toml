@@ -1,18 +1,18 @@
 [package]
-name = "copycat"
+name = "fastcopy"
 version = "1.0.0"
 edition = "2024"
 description = "Concatenate and format source files into LLM-ready context."
 authors = ["Levi B"]
 license = "MIT"
 readme = "README.md"
-repository = "https://github.com/your-username/copycat"
-homepage = "https://github.com/your-username/copycat"
+repository = "https://github.com/your-username/fastcopy"
+homepage = "https://github.com/your-username/fastcopy"
 keywords = ["llm", "context", "cli", "tui", "clipboard"]
 categories = ["command-line-utilities", "development-tools"]
 
 [[bin]]
-name = "copycat"
+name = "fastcopy"
 path = "src/main.rs"
 
 [dependencies]

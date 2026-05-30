@@ -435,7 +435,7 @@ mod tests {
     #[test]
     fn token_map_aggregates_into_ancestors_and_respects_ignores() {
         // Build an isolated temp workspace.
-        let base = std::env::temp_dir().join(format!("copycat-tok-{}", std::process::id()));
+        let base = std::env::temp_dir().join(format!("fastcopy-tok-{}", std::process::id()));
         let _ = fs::remove_dir_all(&base);
         fs::create_dir_all(base.join("sub")).unwrap();
         fs::create_dir_all(base.join("skip")).unwrap();

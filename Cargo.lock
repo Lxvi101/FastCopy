@@ -243,17 +243,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "copycat"
-version = "1.0.0"
-dependencies = [
- "clap",
- "crossterm",
- "dirs",
- "ignore",
- "ratatui",
-]
-
-[[package]]
 name = "cpufeatures"
 version = "0.2.17"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -484,6 +473,17 @@ checksum = "b95f7c0680e4142284cf8b22c14a476e87d61b004a3a0861872b32ef7ead40a2"
 dependencies = [
  "bit-set",
  "regex",
+]
+
+[[package]]
+name = "fastcopy"
+version = "1.0.0"
+dependencies = [
+ "clap",
+ "crossterm",
+ "dirs",
+ "ignore",
+ "ratatui",
 ]
 
 [[package]]
