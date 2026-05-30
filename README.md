@@ -1,4 +1,4 @@
-# fastcopy
+# fastcopy. copy your code. really fast.
 
 **Concatenate your source files into one clean, formatted blob you can hand to an LLM as context.**
 
