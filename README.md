@@ -4,8 +4,6 @@
 
 `fastcopy` walks your project, respects an ignore file you control, and emits a single Markdown document — each file in a fenced code block, optionally prefixed with a file tree — plus an estimated token count. Copy it to your clipboard, pipe it to a file, or browse and cherry-pick exactly what to include from an interactive TUI.
 
-> ⚠️ Replace `your-username` below with your GitHub handle once you push the repo.
-
 ---
 
 ## Why?
@@ -42,7 +40,7 @@ Requires a [Rust toolchain](https://rustup.rs/) (`cargo`).
 ### From source (recommended)
 
 ```sh
-git clone https://github.com/your-username/fastcopy.git
+git clone https://github.com/Lxvi101/FastCopy
 cd fastcopy
 ./scripts/install.sh
 ```
