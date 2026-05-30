@@ -1,2 +1,7 @@
 /target
 .copyignore
+.copyignore.bak
+*.bak
+
+# macOS
+.DS_Store

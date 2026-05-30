@@ -2,7 +2,18 @@
 name = "copycat"
 version = "1.0.0"
 edition = "2024"
-description = "Concatenate and format source files for LLM context"
+description = "Concatenate and format source files into LLM-ready context."
+authors = ["Levi B"]
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/your-username/copycat"
+homepage = "https://github.com/your-username/copycat"
+keywords = ["llm", "context", "cli", "tui", "clipboard"]
+categories = ["command-line-utilities", "development-tools"]
+
+[[bin]]
+name = "copycat"
+path = "src/main.rs"
 
 [dependencies]
 clap = { version = "4", features = ["derive"] }
